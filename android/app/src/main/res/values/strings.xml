@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Neko</string>
+    <string name="save_failed">Không lưu được tệp</string>
+</resources>
