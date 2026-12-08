@@ -1,9 +1,9 @@
 plugins {
     id("com.android.application")
-    id("org.jetbrains.kotlin.android")
+    id("org.jetbrains.kotlin.plugin.compose")
 }
 
-// The web app lives one level up (repo root); version comes from version.json
+// Version comes from version.json at the repo root
 val webRoot: File = rootProject.projectDir.parentFile
 val webVersion: String = Regex("\"version\"\\s*:\\s*\"([^\"]+)\"")
     .find(File(webRoot, "version.json").readText())?.groupValues?.get(1) ?: "1.0.0"
@@ -12,12 +12,12 @@ val webCode: Int = webVersion.split(".").map { it.toIntOrNull() ?: 0 }
 
 android {
     namespace = "io.github.meiiie.hoctiengnhat"
-    compileSdk = 35
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "io.github.meiiie.hoctiengnhat"
         minSdk = 29
-        targetSdk = 35
+        targetSdk = 36
         versionCode = webCode
         versionName = webVersion
     }
@@ -37,36 +37,28 @@ android {
 
     buildTypes {
         release {
-            isMinifyEnabled = false
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             signingConfig = signingConfigs.getByName(if (keystore != null) "release" else "debug")
         }
     }
+
+    // Word audio is read with openFd, so it must stay uncompressed
+    androidResources { noCompress += "mp3" }
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
-    kotlinOptions { jvmTarget = "17" }
-
-    sourceSets.getByName("main").assets.srcDir(layout.buildDirectory.dir("generated/web"))
 }
-
-// Copy only what the app needs into assets/www
-val syncWeb by tasks.registering(Sync::class) {
-    from(webRoot) {
-        include(
-            "index.html", "*.js", "*.css", "manifest.webmanifest", "version.json",
-            "core/**", "icons/**", "vendor/**", "audio/**", "data/**"
-        )
-        exclude("sw.js", "data/sources/**")
-    }
-    into(layout.buildDirectory.dir("generated/web/www"))
-    includeEmptyDirs = false
-}
-tasks.named("preBuild") { dependsOn(syncWeb) }
 
 dependencies {
-    implementation("androidx.core:core-ktx:1.15.0")
-    implementation("androidx.activity:activity-ktx:1.9.3")
-    implementation("androidx.webkit:webkit:1.12.1")
+    implementation(platform("androidx.compose:compose-bom:2026.12.00"))
+    implementation("androidx.compose.ui:ui")
+    implementation("androidx.compose.foundation:foundation")
+    implementation("androidx.activity:activity-compose:1.13.0")
+    implementation("androidx.lifecycle:lifecycle-viewmodel:2.11.1")
+    implementation("androidx.core:core-ktx:1.19.1")
+    implementation("com.microsoft.onnxruntime:onnxruntime-android:1.28.0")
 }
