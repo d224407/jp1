@@ -53,6 +53,7 @@ class State(val root: JSONObject) {
 
     val known get() = root.getJSONObject("known")
     val star get() = root.getJSONObject("star")
+    val learn get() = root.getJSONObject("learn")
     val log get() = root.getJSONObject("log")
     val best get() = root.getJSONObject("best")
     val miss get() = root.getJSONObject("miss")

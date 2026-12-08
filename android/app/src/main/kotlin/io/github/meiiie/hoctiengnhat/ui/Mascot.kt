@@ -23,7 +23,7 @@ fun Neko(mood: String, size: Int = 96) {
     val body = Color(0xFF2A2928); val deco = Color(0xFF226452); val light = Color(0xFFF6F5F2)
     Canvas(Modifier.size(size.dp)) {
         val w = this.size.width; val h = this.size.height
-        val c = Offset(w / 2, h * 0.56)
+        val c = Offset(w / 2, h * 0.56f)
         val r = w * 0.38f
         val ear = Path().apply {
             moveTo(c.x - r * .95f, c.y - r * .2f); lineTo(c.x - r * .75f, c.y - r * 1.25f); lineTo(c.x - r * .15f, c.y - r * .85f); close()
