@@ -15,7 +15,7 @@ class Study(val st: State, var words: List<Word>, val onChange: () -> Unit) {
 
     fun opt() = Opt(algo = st.str("algo", "fsrs"), retention = st.num("retention", 0.9).takeIf { it > 0 } ?: 0.9)
     fun newPerDay() = LearningPlan.limit(st.user.optString("goal").ifEmpty { null })
-    fun goalAns() = st.num("goalAns", 10).toInt().coerceAtLeast(1)
+    fun goalAns() = st.num("goalAns", 10.0).toInt().coerceAtLeast(1)
     fun rev() = st.bool("rev", true)
     fun studyStart(now: Long = System.currentTimeMillis()) = Srs.dayStart(now)
     fun introduced(id: String) = id in st.intro
